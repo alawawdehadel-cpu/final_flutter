@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-artifacts__create_from_type",
+      "mcp__claude-artifacts__publish_files",
+      "Bash(python -)",
+      "PowerShell(flutter analyze 2>&1)",
+      "PowerShell(flutter pub get 2>&1)",
+      "PowerShell(flutter test 2>&1)",
+      "PowerShell($out = flutter test test/app_flow_test.dart --plain-name \"Home, Explore\" 2>&1 | Out-String; $i = $out.IndexOf\\('The specific RenderFlex'\\); $out.Substring\\($i, 1800\\))"
+    ]
+  }
+}
