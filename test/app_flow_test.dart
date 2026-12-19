@@ -56,7 +56,9 @@ void main() {
   testWidgets('Home, Explore and Destination Details load the weather', (tester) async {
     httpClient = MockClient((request) async => fakeWeather(request));
     await tester.pumpWidget(const MaterialApp(home: MainShell()));
-    await tester.pumpAndSettle();
+    // The Home compass animation repeats forever, so pumpAndSettle would never finish.
+    // Instead we wait 1 second for the weather to load.
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Where to next in Jordan?'), findsOneWidget);
 
     // Explore tab
@@ -80,7 +82,8 @@ void main() {
   testWidgets('Explore shows an error with Retry when offline', (tester) async {
     httpClient = MockClient((request) async => throw http.ClientException('offline'));
     await tester.pumpWidget(const MaterialApp(home: MainShell()));
-    await tester.pumpAndSettle();
+    // Home has a repeating animation, so we wait a fixed time instead of pumpAndSettle.
+    await tester.pump(const Duration(seconds: 1));
 
     await tester.tap(find.text('Explore').last);
     await tester.pumpAndSettle();

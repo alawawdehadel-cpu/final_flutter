@@ -149,11 +149,37 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 ),
                 Text('spent of ${formatMoney(trip.budget)}', style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 12),
-                LinearProgressIndicator(
-                  value: used > 1 ? 1 : used,
-                  minHeight: 8,
-                  backgroundColor: Colors.white24,
-                  color: trip.isOverBudget ? Colors.redAccent : Colors.white,
+                // ANIMATION: the budget progress bar.
+                // LayoutBuilder tells us how wide the bar can be (in pixels).
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    double fullWidth = constraints.maxWidth;
+                    double fillWidth = fullWidth * (used > 1 ? 1 : used);
+
+                    // The grey background of the bar (full width).
+                    return Container(
+                      width: fullWidth,
+                      height: 8,
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      // ANIMATION: AnimatedContainer animates by itself.
+                      // When "width" changes (expense added, edited or deleted),
+                      // it grows or shrinks smoothly to the new width in 500 ms.
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 500),
+                        curve: Curves.easeInOut,
+                        width: fillWidth,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: trip.isOverBudget ? Colors.redAccent : Colors.white,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 8),
                 Text(

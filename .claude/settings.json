@@ -7,7 +7,9 @@
       "PowerShell(flutter analyze 2>&1)",
       "PowerShell(flutter pub get 2>&1)",
       "PowerShell(flutter test 2>&1)",
-      "PowerShell($out = flutter test test/app_flow_test.dart --plain-name \"Home, Explore\" 2>&1 | Out-String; $i = $out.IndexOf\\('The specific RenderFlex'\\); $out.Substring\\($i, 1800\\))"
+      "PowerShell($out = flutter test test/app_flow_test.dart --plain-name \"Home, Explore\" 2>&1 | Out-String; $i = $out.IndexOf\\('The specific RenderFlex'\\); $out.Substring\\($i, 1800\\))",
+      "PowerShell(flutter analyze)",
+      "PowerShell(flutter test)"
     ]
   }
 }
